@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#123a2b">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -74,6 +74,10 @@
       </div>
     </div>
   </section>
+  <section class="view" id="view-about">
+    <div class="storybar"><button class="back" id="backFromAbout">⬅ رجوع</button><div class="stitle">عن التطبيق</div></div>
+    <div id="aboutBody"></div>
+  </section>
   <section class="view" id="view-support">
     <div class="card">
       <p class="sup-p">التطبيق <b>مجاني</b> بالكامل، بلا إعلانات ولا اشتراكات، ومحتواه لكل الأطفال.</p>
@@ -92,11 +96,13 @@
 
 <nav class="tabs">
   <button class="tab active" data-v="home">القصص</button>
+  <button class="tab" data-v="about">عن التطبيق</button>
   <button class="tab" data-v="support">دعم التطبيق</button>
 </nav>
 
-<script src="stories.js?v=5"></script>
-<script src="scenes.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="stories.js?v=6"></script>
+<script src="scenes.js?v=6"></script>
+<script src="credits.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

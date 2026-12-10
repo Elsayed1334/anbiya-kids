@@ -45,7 +45,7 @@ el('speakBtn').onclick=playPage;
 /* ---------- كروت القصص ---------- */
 function card(s,idx){
   var d=document.createElement('div'); d.className='kcard';
-  d.innerHTML='<div class="kthumb"><img src="img/'+s.pages[0].svg+'.png" alt=""></div><div class="kname">'+esc(s.name)+'</div><div class="kmeta">'+s.pages.length+' صفحات · سؤال</div>';
+  d.innerHTML='<div class="kthumb"><img src="img/'+s.pages[0].svg+'.jpg" alt="" onerror="this.onerror=null;this.src=\'img/'+s.pages[0].svg+'.png\'"></div><div class="kname">'+esc(s.name)+'</div><div class="kmeta">'+s.pages.length+' صفحات · سؤال</div>';
   d.onclick=function(){ openStory(idx) };
   return d;
 }
@@ -76,10 +76,11 @@ function renderPage(keep){
   box.innerHTML='';
   var im=document.createElement('img'); im.className='sceneimg'; im.alt='';
   im.onerror=function(){
+    if(!im.dataset.triedPng){ im.dataset.triedPng='1'; im.src='img/'+p.svg+'.png'; return; }
     try{ box.innerHTML=SCENE(p.svg); }catch(e){ box.innerHTML=''; }
     if(!box.querySelector('svg')){ box.innerHTML='<div class="scenealt">🕌</div>'; }
   };
-  im.src='img/'+p.svg+'.png';
+  im.src='img/'+p.svg+'.jpg';
   box.appendChild(im);
   el('ptext').textContent=p.t;
   var d=''; for(var i=0;i<s.pages.length;i++) d+='<i class="'+(i===page?'on':'')+'"></i>';
@@ -155,11 +156,21 @@ el('againBtn').onclick=function(){
 document.querySelectorAll('.tab').forEach(function(t){
   t.onclick=function(){
     if(t.dataset.v==='support'){ stopSpeak(); show('support'); }
+    else if(t.dataset.v==='about'){ stopSpeak(); renderAbout(); show('about'); }
     else { stopSpeak(); show('home'); }
   };
 });
+function renderAbout(){
+  var h='<p class="note">الصور في التطبيق صور حقيقية من ويكيميديا كومنز بتراخيص حرة (الملكية العامة أو CC). تحت كل صورة اسم الملف وترخيصه وصاحبه.</p><div class="credits">';
+  (window.CREDITS||[]).forEach(function(c){
+    h+='<div class="cr"><div class="crn">'+esc(c.t)+'</div><div class="crm">'+esc(c.l)+' — '+esc(c.a)+'</div>'+(c.u?'<a class="crl" href="'+esc(c.u)+'" target="_blank" rel="noopener">المصدر</a>':'')+'</div>';
+  });
+  h+='</div><p class="note">الرسومات القديمة (SVG) لسه موجودة كخطة بديلة لو أي صورة مش راضية تتحمل. مفيش أي صورة فيها رسم أو تمثيل لأي نبي.</p>';
+  el('aboutBody').innerHTML=h;
+}
 el('moreBtn').onclick=function(){ show('more') };
 el('backHome').onclick=function(){ show('home') };
+if(el('backFromAbout'))el('backFromAbout').onclick=function(){ show('home') };
 el('sunnaBtn').onclick=function(){ stopSpeak(); show('sunna') };
 el('backFromSunna').onclick=function(){ show('home') };
 el('shareBtn').onclick=function(){
