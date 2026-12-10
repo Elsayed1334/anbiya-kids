@@ -3,39 +3,44 @@ function el(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var cur=-1,page=0,answered=false;
 
-/* ---------- قراءة صوتية ---------- */
-var speaking=false;
+/* ---------- قراءة صوتية: ملفات MP3 جاهزة داخل التطبيق ---------- */
+var audio=null, audioSrc='';
+function audioPath(s,page){ return 'audio/'+s.id+'-'+page+'.mp3' }
 function stopSpeak(){
-  speaking=false;
-  try{ if(window.Android&&window.Android.stopSpeak) window.Android.stopSpeak(); }catch(e){}
-  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
-  var b=el('speakBtn'); if(b) b.textContent='🔊 اقرأ لي';
+  if(audio){ try{ audio.pause(); }catch(e){} }
+  var b=el('speakBtn'); if(b){ b.textContent='🔊 اسمع الصفحة'; b.classList.remove('playing'); }
 }
-function speak(text){
-  stopSpeak();
-  speaking=true;
-  el('speakBtn').textContent='⏹ إيقاف';
-  if(window.Android&&window.Android.speak){ try{ window.Android.speak(text); return; }catch(e){} }
+function fallbackTTS(txt){
   try{
     if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return;
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang='ar-SA'; u.rate=.82; u.pitch=1.05;
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang='ar-SA'; u.rate=.82;
     var vs=window.speechSynthesis.getVoices()||[];
     for(var i=0;i<vs.length;i++){ if((vs[i].lang||'').toLowerCase().indexOf('ar')===0){ u.voice=vs[i]; break; } }
-    u.onend=function(){ speaking=false; el('speakBtn').textContent='🔊 اقرأ لي'; };
+    u.onend=function(){ stopSpeak(); };
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
-el('speakBtn').onclick=function(){
-  if(speaking){ stopSpeak(); return; }
+function playPage(){
   var s=STORIES[cur]; if(!s) return;
-  speak(s.pages[page].t);
-};
-
+  var src=audioPath(s,page);
+  if(audio && audioSrc===src && !audio.paused){ stopSpeak(); return; }
+  stopSpeak();
+  if(!audio){
+    audio=new Audio(); audio.preload='auto';
+    audio.addEventListener('ended',function(){ stopSpeak(); });
+    audio.addEventListener('error',function(){ fallbackTTS(s.pages[page].t); });
+  }
+  audioSrc=src; audio.src=src;
+  var b=el('speakBtn'); b.textContent='⏹ إيقاف'; b.classList.add('playing');
+  var pr=audio.play();
+  if(pr&&pr.catch) pr.catch(function(){ fallbackTTS(s.pages[page].t); });
+}
+el('speakBtn').onclick=playPage;
 /* ---------- كروت القصص ---------- */
 function card(s,idx){
   var d=document.createElement('div'); d.className='kcard';
-  d.innerHTML='<div class="kthumb">'+SCENE(s.pages[0].svg)+'</div><div class="kname">'+esc(s.name)+'</div><div class="kmeta">'+s.pages.length+' صفحات · سؤال</div>';
+  d.innerHTML='<div class="kthumb"><img src="img/'+s.pages[0].svg+'.png" alt=""></div><div class="kname">'+esc(s.name)+'</div><div class="kmeta">'+s.pages.length+' صفحات · سؤال</div>';
   d.onclick=function(){ openStory(idx) };
   return d;
 }
@@ -62,7 +67,12 @@ function openStory(i){
 }
 function renderPage(){
   var s=STORIES[cur], p=s.pages[page];
-  el('scene').innerHTML=SCENE(p.svg);
+  var box=el('scene');
+  box.innerHTML='';
+  var im=document.createElement('img'); im.className='sceneimg'; im.alt='';
+  im.onerror=function(){ box.innerHTML=SCENE(p.svg); };
+  im.src='img/'+p.svg+'.png';
+  box.appendChild(im);
   el('ptext').textContent=p.t;
   var d=''; for(var i=0;i<s.pages.length;i++) d+='<i class="'+(i===page?'on':'')+'"></i>';
   el('dots').innerHTML=d;
@@ -78,23 +88,33 @@ el('nextBtn').onclick=function(){
 el('prevBtn').onclick=function(){ if(page>0){ page--; renderPage(); } };
 el('backList').onclick=function(){ stopSpeak(); show('home') };
 
-/* ---------- السؤال ---------- */
+/* ---------- الأسئلة ---------- */
+var qList=[], qi=0;
 function openQuiz(){
   stopSpeak();
   var s=STORIES[cur];
-  el('qtext').textContent=s.quiz.q;
+  qList = s.quizzes && s.quizzes.length ? s.quizzes : (s.quiz?[s.quiz]:[]);
+  qi=0;
+  renderQuiz();
+  show('quiz');
+}
+function renderQuiz(){
+  answered=false;
+  var q=qList[qi];
+  el('qtext').textContent=(qList.length>1?('سؤال '+(qi+1)+' من '+qList.length+': '):'')+q.q;
   el('qres').textContent='';
   el('againBtn').hidden=true;
   var box=el('opts'); box.innerHTML='';
-  s.quiz.opts.forEach(function(o,i){
+  q.opts.forEach(function(o,i){
     var b=document.createElement('button'); b.className='opt'; b.textContent=o;
     b.onclick=function(){
       if(answered) return;
-      if(i===s.quiz.a){
+      if(i===q.a){
         answered=true; b.classList.add('ok');
         el('qres').textContent='إجابة صحيحة! 🎉 أحسنت.';
         el('againBtn').hidden=false;
-        speak('إجابة صحيحة، أحسنت');
+        el('againBtn').textContent = qi<qList.length-1 ? 'السؤال اللي بعده ⬅' : 'رجوع للقصص';
+        speakShort('إجابة صحيحة، أحسنت');
       }else{
         b.classList.add('bad');
         el('qres').textContent='مش الإجابة الصح، جرّب تاني 🙂';
@@ -102,9 +122,19 @@ function openQuiz(){
     };
     box.appendChild(b);
   });
-  show('quiz');
 }
-el('againBtn').onclick=function(){ stopSpeak(); show('home') };
+function speakShort(t){
+  try{
+    if(window.Android&&window.Android.speak){ window.Android.speak(t); return; }
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return;
+    var u=new SpeechSynthesisUtterance(t); u.lang='ar-SA'; window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+el('againBtn').onclick=function(){
+  stopSpeak();
+  if(qi<qList.length-1){ qi++; renderQuiz(); }
+  else { show('home'); }
+};
 
 /* ---------- تبويبات وأزرار ---------- */
 document.querySelectorAll('.tab').forEach(function(t){
