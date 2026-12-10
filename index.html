@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#123a2b">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -21,6 +21,7 @@
     <p class="lead">اختار نبي واقرأ قصته صفحة صفحة، وبعدها جاوب على سؤال صغير 🙂</p>
     <div class="grid" id="cards"></div>
     <button class="btn more" id="moreBtn">المزيد من القصص ⬅</button>
+    <button class="btn ghost wide" id="sunnaBtn">أنبياء ذُكروا في السنة والأثر ⬅</button>
   </section>
 
   <section class="view" id="view-more">
@@ -54,6 +55,25 @@
     </div>
   </section>
 
+  <section class="view" id="view-sunna">
+    <button class="back" id="backFromSunna">⬅ رجوع</button>
+    <h2 class="vh">أنبياء ذُكروا في السنة والأثر</h2>
+    <p class="note">الأسماء اللي هنا مذكورة في السنة والآثار، ومش من الـ٢٥ اللي ذُكروا بالاسم في القرآن. حطينا بس اللي ليه أصل، ومحطناش أي قصة مش ثابتة.</p>
+    <div class="slist">
+      <div class="scard">
+        <div class="stt">يوشع بن نون</div>
+        <p class="stx">هو فتى موسى عليه السلام في الرحلة اللي حكاها القرآن في سورة الكهف، واسمه معروف في الأثر، وجاء فيه إنه قاد بني إسرائيل بعد موسى. مفيش عندنا تفاصيل ثابتة عن قصته، فمكتبناش تفاصيل من عندنا.</p>
+      </div>
+      <div class="scard">
+        <div class="stt">شيث ودانيال وحزقيل وإرميا</div>
+        <p class="stx">أسماء ذُكرت في أخبار الناس وكتب التفسير، لكن مفيش نص صحيح ثابت يسمّيهم أنبياء بالاسم. عشان كده سيبناها برّه بدل ما نحط قصص مش ثابتة.</p>
+      </div>
+      <div class="scard gold">
+        <div class="stt">أنبياء لم يُسمّوا</div>
+        <p class="stx">الله أرسل رسلًا كثيرين، منهم من ذُكر بالاسم، ومنهم من لم يُذكر. قال الله: ﴿وَرُسُلًا لَمْ نَقْصُصْهُمْ عَلَيْكَ﴾ (النساء ١٦٤)، وقال: ﴿مِنْهُم مَّن قَصَصْنَا عَلَيْكَ وَمِنْهُم مَّن لَّمْ نَقْصُصْ عَلَيْكَ﴾ (غافر ٧٨). والثابت بالاسم في القرآن ٢٥ نبيًّا.</p>
+      </div>
+    </div>
+  </section>
   <section class="view" id="view-support">
     <div class="card">
       <p class="sup-p">التطبيق <b>مجاني</b> بالكامل، بلا إعلانات ولا اشتراكات، ومحتواه لكل الأطفال.</p>
@@ -75,8 +95,8 @@
   <button class="tab" data-v="support">دعم التطبيق</button>
 </nav>
 
-<script src="stories.js"></script>
-<script src="scenes.js"></script>
-<script src="app.js"></script>
+<script src="stories.js?v=2"></script>
+<script src="scenes.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

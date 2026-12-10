@@ -56,3 +56,11 @@ main{max-width:900px;margin:0 auto;padding:14px}
 .tab{flex:1;background:#173d2d;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:12px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .tab.active{background:linear-gradient(135deg,var(--gold),#c99b52);color:#16301f;border-color:transparent}
 @media (max-width:380px){.ptext{font-size:17px}.kthumb{height:92px}.pnav .btn{font-size:13px;padding:12px 6px}}
+
+.btn.wide{width:100%;margin:8px 0 4px}
+.note{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 12px}
+.slist{display:grid;gap:12px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.scard.gold{border-color:var(--gold);background:#173a2b}
+.stt{font-weight:800;color:var(--gold);font-size:16px;margin-bottom:6px}
+.stx{font-size:15px;line-height:1.95;margin:0}

@@ -42,14 +42,15 @@ function card(s,idx){
 function renderCards(){
   var g=el('cards'), m=el('cardsMore');
   g.innerHTML=''; m.innerHTML='';
-  STORIES.forEach(function(s,i){ (i<6?g:m).appendChild(card(s,i)) });
+  STORIES.forEach(function(s,i){ (i<8?g:m).appendChild(card(s,i)) });
 }
 
 /* ---------- عرض القصة ---------- */
 function show(view){
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
   el('view-'+view).classList.add('active');
-  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.v===(view==='home'||view==='more'||view==='story'||view==='quiz'?'home':view)) });
+  var main=(view==='home'||view==='more'||view==='story'||view==='quiz'||view==='sunna')?'home':view;
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.v===main) });
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function openStory(i){
@@ -114,6 +115,8 @@ document.querySelectorAll('.tab').forEach(function(t){
 });
 el('moreBtn').onclick=function(){ show('more') };
 el('backHome').onclick=function(){ show('home') };
+el('sunnaBtn').onclick=function(){ stopSpeak(); show('sunna') };
+el('backFromSunna').onclick=function(){ show('home') };
 el('shareBtn').onclick=function(){
   var u=location.href,b=this;
   if(navigator.share){ navigator.share({title:'قصص الأنبياء للأطفال',url:u}).catch(function(){}); }
