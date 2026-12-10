@@ -4,11 +4,15 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var cur=-1,page=0,answered=false;
 
 /* ---------- قراءة صوتية: ملفات MP3 جاهزة داخل التطبيق ---------- */
-var audio=null, audioSrc='';
+var audio=null, audioSrc='', autoPlay=false;
 function audioPath(s,page){ return 'audio/'+s.id+'-'+page+'.mp3' }
 function stopSpeak(){
+  autoPlay=false;
   if(audio){ try{ audio.pause(); }catch(e){} }
   var b=el('speakBtn'); if(b){ b.textContent='🔊 اسمع الصفحة'; b.classList.remove('playing'); }
+}
+function pauseOnly(){
+  if(audio){ try{ audio.pause(); }catch(e){} }
 }
 function fallbackTTS(txt){
   try{
@@ -26,13 +30,14 @@ function playPage(){
   var src=audioPath(s,page);
   if(audio && audioSrc===src && !audio.paused){ stopSpeak(); return; }
   stopSpeak();
+  autoPlay=true;
   if(!audio){
     audio=new Audio(); audio.preload='auto';
-    audio.addEventListener('ended',function(){ stopSpeak(); });
-    audio.addEventListener('error',function(){ fallbackTTS(s.pages[page].t); });
+    audio.addEventListener('ended',function(){ if(autoPlay){ nextPage(true); } else { stopSpeak(); } });
+    audio.addEventListener('error',function(){ autoPlay=false; fallbackTTS(STORIES[cur].pages[page].t); });
   }
   audioSrc=src; audio.src=src;
-  var b=el('speakBtn'); b.textContent='⏹ إيقاف'; b.classList.add('playing');
+  var b=el('speakBtn'); b.textContent='⏹ إيقاف التشغيل'; b.classList.add('playing');
   var pr=audio.play();
   if(pr&&pr.catch) pr.catch(function(){ fallbackTTS(s.pages[page].t); });
 }
@@ -65,7 +70,7 @@ function openStory(i){
   renderPage();
   show('story');
 }
-function renderPage(){
+function renderPage(keep){
   var s=STORIES[cur], p=s.pages[page];
   var box=el('scene');
   box.innerHTML='';
@@ -78,13 +83,20 @@ function renderPage(){
   el('dots').innerHTML=d;
   el('prevBtn').style.visibility = page===0 ? 'hidden':'visible';
   el('nextBtn').textContent = page===s.pages.length-1 ? 'السؤال 🎈' : 'التالي ⬅';
-  stopSpeak();
+  if(!keep) stopSpeak();
 }
-el('nextBtn').onclick=function(){
+function nextPage(auto){
   var s=STORIES[cur];
-  if(page<s.pages.length-1){ page++; renderPage(); }
-  else { openQuiz(); }
-};
+  if(page<s.pages.length-1){
+    page++;
+    if(auto){ renderPage(true); playPage(); }
+    else { renderPage(); }
+  } else {
+    autoPlay=false;
+    openQuiz();
+  }
+}
+el('nextBtn').onclick=function(){ nextPage(false); };
 el('prevBtn').onclick=function(){ if(page>0){ page--; renderPage(); } };
 el('backList').onclick=function(){ stopSpeak(); show('home') };
 
