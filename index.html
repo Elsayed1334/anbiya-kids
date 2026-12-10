@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قصص الأنبياء للأطفال</title>
+<meta name="description" content="قصص الأنبياء للأطفال بلغة عربية بسيطة، مع قراءة صوتية وسؤال بعد كل قصة. مجاني بدون إعلانات.">
+<meta name="theme-color" content="#123a2b">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">📖</div><div><div class="brand-name">قصص الأنبياء</div><div class="brand-sub">حكايات للصغار</div></div></div>
+  <div class="stats"><div class="stat"><b id="statVisits">1,000</b><span>زائر</span></div></div>
+</header>
+
+<main>
+  <section class="view active" id="view-home">
+    <p class="lead">اختار نبي واقرأ قصته صفحة صفحة، وبعدها جاوب على سؤال صغير 🙂</p>
+    <div class="grid" id="cards"></div>
+    <button class="btn more" id="moreBtn">المزيد من القصص ⬅</button>
+  </section>
+
+  <section class="view" id="view-more">
+    <button class="back" id="backHome">⬅ رجوع</button>
+    <h2 class="vh">باقي الأنبياء</h2>
+    <div class="grid" id="cardsMore"></div>
+  </section>
+
+  <section class="view" id="view-story">
+    <div class="storybar">
+      <button class="back" id="backList">⬅ القصص</button>
+      <div class="stitle" id="stName"></div>
+    </div>
+    <div class="scene" id="scene"></div>
+    <div class="dots" id="dots"></div>
+    <p class="ptext" id="ptext"></p>
+    <div class="pnav">
+      <button class="btn ghost" id="prevBtn">⬅ السابق</button>
+      <button class="btn speak" id="speakBtn">🔊 اقرأ لي</button>
+      <button class="btn" id="nextBtn">التالي ⬅</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-quiz">
+    <div class="qcard">
+      <div class="qhead">سؤال صغير 🎈</div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="qres" id="qres"></div>
+      <button class="btn" id="againBtn" hidden>اختار قصة تانية</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-support">
+    <div class="card">
+      <p class="sup-p">التطبيق <b>مجاني</b> بالكامل، بلا إعلانات ولا اشتراكات، ومحتواه لكل الأطفال.</p>
+      <div class="sup-ways"><div>١) شارك التطبيق مع أهالي الأطفال</div><div>٢) للقادرين: دعم تطوعي على الحساب التالي</div></div>
+      <div class="bank">
+        <div class="row"><div><div class="lbl">اسم المستفيد</div><div class="val">السيد ابراهيم السيد اسماعيل</div></div></div>
+        <div class="row"><div><div class="lbl">البنك</div><div class="val">مصرف الراجحي</div></div></div>
+        <div class="row"><div><div class="lbl">رقم الحساب</div><div class="val" dir="ltr">077010010006080450838</div></div><button class="cp" data-v="077010010006080450838">نسخ</button></div>
+        <div class="row"><div><div class="lbl">الآيبان (IBAN)</div><div class="val" dir="ltr">SA62 8000 0856 6080 1045 0838</div></div><button class="cp" data-v="SA62 8000 0856 6080 1045 0838">نسخ</button></div>
+      </div>
+      <button class="btn share" id="shareBtn">مشاركة التطبيق</button>
+    </div>
+    <p class="src-note">المحتوى مكتوب بلغة مبسّطة للأطفال، والرسومات لمشاهد البيئة فقط، من غير أي رسم للأنبياء أو وجوههم.</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" data-v="home">القصص</button>
+  <button class="tab" data-v="support">دعم التطبيق</button>
+</nav>
+
+<script src="stories.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
