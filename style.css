@@ -64,3 +64,5 @@ main{max-width:900px;margin:0 auto;padding:14px}
 .scard.gold{border-color:var(--gold);background:#173a2b}
 .stt{font-weight:800;color:var(--gold);font-size:16px;margin-bottom:6px}
 .stx{font-size:15px;line-height:1.95;margin:0}
+
+.scenealt{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;background:linear-gradient(160deg,#123a2b,#0c2419)}

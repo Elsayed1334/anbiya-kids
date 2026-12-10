@@ -75,7 +75,10 @@ function renderPage(keep){
   var box=el('scene');
   box.innerHTML='';
   var im=document.createElement('img'); im.className='sceneimg'; im.alt='';
-  im.onerror=function(){ box.innerHTML=SCENE(p.svg); };
+  im.onerror=function(){
+    try{ box.innerHTML=SCENE(p.svg); }catch(e){ box.innerHTML=''; }
+    if(!box.querySelector('svg')){ box.innerHTML='<div class="scenealt">🕌</div>'; }
+  };
   im.src='img/'+p.svg+'.png';
   box.appendChild(im);
   el('ptext').textContent=p.t;
