@@ -24,11 +24,11 @@
   "file": "img2/city.jpg"
  },
  "mountain": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Mount_Moses.jpg",
-  "title": "Mount Moses",
-  "license": "CC BY-SA 3.0",
-  "artist": "Mohammed Moussa",
-  "src": "https://commons.wikimedia.org/w/index.php?curid=28338950"
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Ascent_of_the_lower_ranges_of_Mount_Sinai._Coloured_lithogra_Wellcome_V0049447.jpg/1920px-Ascent_of_the_lower_ranges_of_Mount_Sinai._Coloured_lithogra_Wellcome_V0049447.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "title": "File:Ascent of the lower ranges of Mount Sinai. Coloured lithogra Wellcome V0049447.jpg",
+  "license": "CC BY 4.0",
+  "artist": "",
+  "src": "https://commons.wikimedia.org/wiki/File:Ascent_of_the_lower_ranges_of_Mount_Sinai._Coloured_lithogra_Wellcome_V0049447.jpg"
  },
  "palace": {
   "url": "https://live.staticflickr.com/1165/1036338121_bc3f650284_b.jpg",
@@ -54,11 +54,11 @@
   "file": "img2/thunder.jpg"
  },
  "fire": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Campfire_Flames.jpg",
-  "title": "Campfire Flames",
-  "license": "CC CC0 1.0",
-  "artist": "Free Nature Stock",
-  "src": "https://commons.wikimedia.org/w/index.php?curid=117613580"
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Campfires_burning_wood_pits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "title": "File:Campfires burning wood pits.jpg",
+  "license": "Public domain",
+  "artist": "Jon Sullivan",
+  "src": "https://commons.wikimedia.org/wiki/File:Campfires_burning_wood_pits.jpg"
  },
  "well": {
   "url": "https://live.staticflickr.com/3501/3801125543_54f92b0e1e_b.jpg",
@@ -305,5 +305,47 @@
   "artist": "Kateregga1",
   "src": "https://commons.wikimedia.org/wiki/File:African_basket.JPG",
   "file": "img2/cradle.jpg"
+ },
+ "scale": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Annibale_Carracci_-_Butcher%27s_Shop_-_WGA04409.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "title": "File:Annibale Carracci - Butcher's Shop - WGA04409.jpg",
+  "license": "Public domain",
+  "artist": "Annibale Carracci",
+  "src": "https://commons.wikimedia.org/wiki/File:Annibale_Carracci_-_Butcher%27s_Shop_-_WGA04409.jpg"
+ },
+ "hoopoe": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/008_Eurasian_hoopoe_eating_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg/1920px-008_Eurasian_hoopoe_eating_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "title": "File:008 Eurasian hoopoe eating in Keoladeo National Park Photo by Giles Laurent.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Giles Laurent",
+  "src": "https://commons.wikimedia.org/wiki/File:008_Eurasian_hoopoe_eating_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg"
+ },
+ "rain": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Blue_and_orange_clouds_over_the_Mekong_with_a_pirogue_running_in_the_water_at_sunset_in_Don_Det_Laos.jpg/1920px-Blue_and_orange_clouds_over_the_Mekong_with_a_pirogue_running_in_the_water_at_sunset_in_Don_Det_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "title": "File:Blue and orange clouds over the Mekong with a pirogue running in the water at sunset in Don Det Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Basile Morin",
+  "src": "https://commons.wikimedia.org/wiki/File:Blue_and_orange_clouds_over_the_Mekong_with_a_pirogue_running_in_the_water_at_sunset_in_Don_Det_Laos.jpg"
+ },
+ "idol": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/An_Ancient_Padmavati_Statue.jpg/1920px-An_Ancient_Padmavati_Statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "title": "File:An Ancient Padmavati Statue.jpg",
+  "license": "Public domain",
+  "artist": "anonymous",
+  "src": "https://commons.wikimedia.org/wiki/File:An_Ancient_Padmavati_Statue.jpg"
+ },
+ "caravan": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/%27Camel_Train_in_the_Desert%27_by_Charles-Th%C3%A9odore_Fr%C3%A8re%2C_1855.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "title": "File:'Camel Train in the Desert' by Charles-Théodore Frère, 1855.jpg",
+  "license": "Public domain",
+  "artist": "Théodore Frère",
+  "src": "https://commons.wikimedia.org/wiki/File:%27Camel_Train_in_the_Desert%27_by_Charles-Th%C3%A9odore_Fr%C3%A8re,_1855.jpg"
+ },
+ "bees": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Bee_hive1.jpg/1920px-Bee_hive1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "title": "File:Bee hive1.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Martin Fisch",
+  "src": "https://commons.wikimedia.org/wiki/File:Bee_hive1.jpg"
  }
 }

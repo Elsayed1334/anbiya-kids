@@ -45,7 +45,7 @@ el('speakBtn').onclick=playPage;
 /* ---------- كروت القصص ---------- */
 function card(s,idx){
   var d=document.createElement('div'); d.className='kcard';
-  d.innerHTML='<div class="kthumb"><img src="img/'+s.pages[0].svg+'.jpg" alt="" onerror="this.onerror=null;this.src=\'img/'+s.pages[0].svg+'.png\'"></div><div class="kname">'+esc(s.name)+'</div><div class="kmeta">'+s.pages.length+' صفحات · سؤال</div>';
+  d.innerHTML='<div class="kthumb"><img src="img/'+(s.pages[0].img||s.pages[0].svg)+'.jpg" alt=""></div><div class="kname">'+esc(s.name)+'</div><div class="kmeta">'+s.pages.length+' صفحات · سؤال</div>';
   d.onclick=function(){ openStory(idx) };
   return d;
 }
@@ -76,11 +76,11 @@ function renderPage(keep){
   box.innerHTML='';
   var im=document.createElement('img'); im.className='sceneimg'; im.alt='';
   im.onerror=function(){
-    if(!im.dataset.triedPng){ im.dataset.triedPng='1'; im.src='img/'+p.svg+'.png'; return; }
+    if(!im.dataset.triedPng){ im.dataset.triedPng='1'; im.src='img/'+(p.img||p.svg)+'.png'; return; }
     try{ box.innerHTML=SCENE(p.svg); }catch(e){ box.innerHTML=''; }
     if(!box.querySelector('svg')){ box.innerHTML='<div class="scenealt">🕌</div>'; }
   };
-  im.src='img/'+p.svg+'.jpg';
+  im.src='img/'+(p.img||p.svg)+'.jpg';
   box.appendChild(im);
   el('ptext').textContent=p.t;
   var d=''; for(var i=0;i<s.pages.length;i++) d+='<i class="'+(i===page?'on':'')+'"></i>';
