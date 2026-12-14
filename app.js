@@ -180,11 +180,6 @@ el('shareBtn').onclick=function(){
 };
 document.querySelectorAll('.cp').forEach(function(b){ b.onclick=function(){ navigator.clipboard.writeText(b.dataset.v); b.textContent='تم ✓'; setTimeout(function(){ b.textContent='نسخ'; },1500); } });
 
-/* ---------- عدّاد الزوار ---------- */
-var base=1000;
-try{ var v=parseInt(localStorage.getItem('an_visits')||'0',10)+1; localStorage.setItem('an_visits',v); base+=v; }catch(e){}
-el('statVisits').textContent=base.toLocaleString('en-US');
-
 renderCards();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){}); }
 })();
