@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://anbiya.itqan-ifrs.com/sitemap.xml
