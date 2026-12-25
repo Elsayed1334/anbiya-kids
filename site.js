@@ -156,6 +156,7 @@
       if(tag==='script'||tag==='style'||tag==='header'||tag==='nav'||tag==='main') return;
       var sig=((n.className||'')+' '+(n.id||'')+' '+(n.getAttribute&&n.getAttribute('data-adsx-slot')||'')).toLowerCase();
       if(sig.indexOf('ad')>-1 && n.getBoundingClientRect().top < main.getBoundingClientRect().top){
+        if(!n.querySelector('iframe,img,ins') && !(n.textContent||'').trim()){ n.style.display='none'; return }
         main.appendChild(n); n.style.margin='18px auto'; n.style.maxWidth='820px';
       }
     });
