@@ -25,21 +25,33 @@ function fallbackTTS(txt){
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
+function bindAudio(a){
+  a.preload='auto';
+  a.addEventListener('ended',function(){ if(autoPlay){ nextPage(true); } else { stopSpeak(); } });
+  a.addEventListener('error',function(){
+    /* الملف المحلي مش موجود (نسخة خفيفة)؟ نجرّب نفس الملف من الدومين بعنصر صوت جديد */
+    if(audioSrc && audioSrc.indexOf('http')!==0 && !a.__remote){
+      var remote='https://anbiya.itqan-ifrs.com/'+audioSrc;
+      var na=new Audio(); na.__remote=1; bindAudio(na);
+      audio=na; na.src=remote;
+      var pr2=na.play();
+      if(pr2&&pr2.catch) pr2.catch(function(){ autoPlay=false; fallbackTTS(STORIES[cur].pages[page].t); });
+      return;
+    }
+    autoPlay=false; fallbackTTS(STORIES[cur].pages[page].t);
+  });
+}
 function playPage(){
   var s=STORIES[cur]; if(!s) return;
   var src=audioPath(s,page);
   if(audio && audioSrc===src && !audio.paused){ stopSpeak(); return; }
   stopSpeak();
   autoPlay=true;
-  if(!audio){
-    audio=new Audio(); audio.preload='auto';
-    audio.addEventListener('ended',function(){ if(autoPlay){ nextPage(true); } else { stopSpeak(); } });
-    audio.addEventListener('error',function(){ autoPlay=false; fallbackTTS(STORIES[cur].pages[page].t); });
-  }
-  audioSrc=src; audio.src=src;
+  if(!audio){ audio=new Audio(); bindAudio(audio); }
+  audioSrc=src; audio.__remote=0; audio.src=src;
   var b=el('speakBtn'); b.textContent='⏹ إيقاف التشغيل'; b.classList.add('playing');
   var pr=audio.play();
-  if(pr&&pr.catch) pr.catch(function(){ fallbackTTS(s.pages[page].t); });
+  if(pr&&pr.catch) pr.catch(function(){});
 }
 el('speakBtn').onclick=playPage;
 /* ---------- كروت القصص ---------- */
