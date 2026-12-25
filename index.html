@@ -47,6 +47,12 @@ a{color:inherit}
 .hd .srch{position:absolute;right:10px;top:14px;z-index:3}
 /* إعلانات فاضية: متسيبش فراغ */
 body > div:empty:not(#eimanNet){display:none!important}
+/* هيدر مصغّر داخل الشاشات الداخلية */
+body:not([data-view="home"]) .hd-logo img{width:46px;height:46px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold)}
+body:not([data-view="home"]) .hd-name{font-size:15px;margin-top:2px}
+body:not([data-view="home"]) .hd-tag{display:none}
+body:not([data-view="home"]) .hd-in{padding:8px 12px 10px;border-radius:0 0 20px 20px}
+body:not([data-view="home"]) .hd .gear,body:not([data-view="home"]) .hd .srch{top:6px;width:38px;height:38px}
 /* ===== الهيرو ===== */
 .hero{position:relative;margin:14px auto 0;max-width:1120px;border-radius:26px;overflow:hidden;box-shadow:var(--sh);
  border:2px solid rgba(227,194,122,.85);background:var(--b800)}

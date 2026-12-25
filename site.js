@@ -10,7 +10,7 @@
 
   /* ---------- التنقل ---------- */
   function go(v){
-    view=v;
+    view=v; document.body.setAttribute('data-view',v);
     $$('.view').forEach(function(x){x.classList.remove('active')});
     var el=document.getElementById('view-'+v); if(el) el.classList.add('active');
     $$('#bnav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===(v==='story'||v==='quiz'||v==='more'||v==='sunna'||v==='support'?'home':v)) });
