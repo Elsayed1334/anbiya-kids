@@ -48,7 +48,7 @@
       g.dataset.sorted='1';
     });
   }
-  var CARDIMG={nuh:'flood',ibrahim:'fire',muhammad:'kaaba',musa:'sea',yusuf:'well',lut:'city',adam:'garden',idris:'stars',hud:'wind',salih:'rock',ismail:'kaaba',ishaq:'valley',yaqub:'night',ayyub:'rain',shuaib:'oasis',harun:'mountain',dhulkifl:'garden',dawud:'valley',sulaiman:'hoopoe',ilyas:'rain',alyasa:'garden',yunus:'whale',zakariya:'temple',yahya:'river',isa:'cradle'};
+  var CARDIMG={nuh:'ship',ibrahim:'fire',muhammad:'kaaba',musa:'sea',yusuf:'well',lut:'city',adam:'garden',idris:'stars',hud:'wind',salih:'rock',ismail:'kaaba',ishaq:'valley',yaqub:'night',ayyub:'rain',shuaib:'oasis',harun:'mountain',dhulkifl:'garden',dawud:'valley',sulaiman:'hoopoe',ilyas:'rain',alyasa:'garden',yunus:'whale',zakariya:'temple',yahya:'river',isa:'cradle'};
   function decorate(){
     var list=window.STORIES||[];
     $$('.kcard').forEach(function(c){
