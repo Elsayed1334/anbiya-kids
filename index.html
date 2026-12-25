@@ -45,6 +45,8 @@ a{color:inherit}
 .icobtn svg{width:22px;height:22px}
 .hd .gear{position:absolute;left:10px;top:14px;z-index:3}
 .hd .srch{position:absolute;right:10px;top:14px;z-index:3}
+/* إعلانات فاضية: متسيبش فراغ */
+body > div:empty:not(#eimanNet){display:none!important}
 /* ===== الهيرو ===== */
 .hero{position:relative;margin:14px auto 0;max-width:1120px;border-radius:26px;overflow:hidden;box-shadow:var(--sh);
  border:2px solid rgba(227,194,122,.85);background:var(--b800)}
@@ -175,6 +177,7 @@ input[type=range]{width:130px}
 /* ===== ديسكتوب ===== */
 @media(min-width:700px){
  body{padding-bottom:24px}
+ .bnav{position:static;margin:26px auto 0;border-radius:18px;box-shadow:0 6px 18px rgba(11,47,102,.12)}
  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
  .kname{font-size:15px;padding:10px 12px}
  .trio{gap:16px}
@@ -183,7 +186,7 @@ input[type=range]{width:130px}
  .hero{border-radius:30px}
  .hero-in{padding:44px 30px 36px}
  .ptext{font-size:19px;padding:22px}
- .bnav{position:sticky;bottom:0;border-radius:20px 20px 0 0;margin-top:26px;padding:10px}
+ .bnav{padding:10px}
  .bnav button{font-size:12.5px}
  .hd-in{padding:14px 20px 22px}
  .hd-logo img{width:92px;height:92px}.hd-name{font-size:24px}

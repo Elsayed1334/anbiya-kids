@@ -48,11 +48,14 @@
       g.dataset.sorted='1';
     });
   }
+  var CARDIMG={nuh:'flood',ibrahim:'fire',muhammad:'kaaba',musa:'sea',yusuf:'well',lut:'city',adam:'garden',idris:'stars',hud:'wind',salih:'rock',ismail:'kaaba',ishaq:'valley',yaqub:'night',ayyub:'rain',shuaib:'oasis',harun:'mountain',dhulkifl:'garden',dawud:'valley',sulaiman:'hoopoe',ilyas:'rain',alyasa:'garden',yunus:'whale',zakariya:'temple',yahya:'river',isa:'cradle'};
   function decorate(){
     var list=window.STORIES||[];
     $$('.kcard').forEach(function(c){
       var n=(c.querySelector('.kname')||{}).textContent||'';
       for(var i=0;i<list.length;i++){ if(list[i].name===n.trim()){ c.dataset.id=list[i].id; break } }
+      var id=c.dataset.id, im=c.querySelector('.kthumb img');
+      if(id&&CARDIMG[id]&&im&&im.getAttribute('src')!=='img/'+CARDIMG[id]+'.jpg'){ im.setAttribute('src','img/'+CARDIMG[id]+'.jpg') }
     });
     paintFavs(); sortGrids();
   }
