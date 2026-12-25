@@ -1,5 +1,5 @@
-var C='anbiya-v10';
-self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./index.html','./style.css'])}).catch(function(){}))});
+var C='anbiya-v12';
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./index.html','./site.js'])}).catch(function(){}))});
 self.addEventListener('activate',function(e){e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))})]))});
 self.addEventListener('fetch',function(e){
   var u=e.request.url;

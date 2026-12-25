@@ -193,5 +193,6 @@ el('shareBtn').onclick=function(){
 document.querySelectorAll('.cp').forEach(function(b){ b.onclick=function(){ navigator.clipboard.writeText(b.dataset.v); b.textContent='تم ✓'; setTimeout(function(){ b.textContent='نسخ'; },1500); } });
 
 renderCards();
+window.__show=show;window.__openStory=openStory;window.__renderCards=renderCards;
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){}); }
 })();
