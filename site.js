@@ -148,7 +148,20 @@
   $('#moreBtn').onclick=function(){ go('more') };
 
   /* ---------- إقلاع ---------- */
+  function moveAds(){
+    var main=document.querySelector('main'); if(!main) return;
+    Array.prototype.slice.call(document.body.children).forEach(function(n){
+      if(n===main) return;
+      var tag=(n.tagName||'').toLowerCase();
+      if(tag==='script'||tag==='style'||tag==='header'||tag==='nav'||tag==='main') return;
+      var sig=((n.className||'')+' '+(n.id||'')+' '+(n.getAttribute&&n.getAttribute('data-adsx-slot')||'')).toLowerCase();
+      if(sig.indexOf('ad')>-1 && n.getBoundingClientRect().top < main.getBoundingClientRect().top){
+        main.appendChild(n); n.style.margin='18px auto'; n.style.maxWidth='820px';
+      }
+    });
+  }
   function boot(){
+    moveAds();
     decorate();
     renderFavs(); renderLessons(); renderArticles(); paintTas();
     ['#view-lessons','#view-fav','#view-articles'].forEach(function(id){
